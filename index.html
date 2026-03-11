@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unblocked Games Hub - 50+ Games</title>
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  background: #111;
+  color: white;
+  text-align: center;
+}
+header {
+  background: #222;
+  padding: 20px;
+  font-size: 28px;
+}
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  padding: 20px;
+}
+.game {
+  background: #1e1e1e;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.game:hover { background: #333; }
+.game img { width: 100%; border-radius: 5px; }
+iframe { width: 90%; height: 600px; border: none; margin: 20px 0; }
+</style>
+</head>
+<body>
+
+<header>🎮 Unblocked Games Hub - 50+ Games</header>
+
+<div class="games" id="gamesContainer"></div>
+
+<iframe id="gameFrame"></iframe>
+
+<script>
+// List of 50+ unblocked games
+const games = [
+  { name: "Slope", url: "https://ubg44.github.io/Slope/", img: "https://ubg44.github.io/Slope/slope.jpg" },
+  { name: "Run 3", url: "https://ubg44.github.io/run-3/", img: "https://ubg44.github.io/run-3/run3.jpg" },
+  { name: "Retro Bowl", url: "https://ubg44.github.io/retro-bowl/", img: "https://ubg44.github.io/retro-bowl/retro.jpg" },
+  { name: "Moto X3M", url: "https://ubg44.github.io/moto-x3m/", img: "https://ubg44.github.io/moto-x3m/moto.jpg" },
+  { name: "Basketball Stars", url: "https://ubg44.github.io/basketball-stars/", img: "https://ubg44.github.io/basketball-stars/basketball.jpg" },
+  { name: "Cut the Rope", url: "https://ubg44.github.io/cut-the-rope/", img: "https://ubg44.github.io/cut-the-rope/cut.jpg" },
+  { name: "Happy Wheels", url: "https://ubg44.github.io/happy-wheels/", img: "https://ubg44.github.io/happy-wheels/happy.jpg" },
+  { name: "Tank Trouble", url: "https://ubg44.github.io/tank-trouble/", img: "https://ubg44.github.io/tank-trouble/tank.jpg" },
+  { name: "Papa’s Freezeria", url: "https://ubg44.github.io/papas-freezeria/", img: "https://ubg44.github.io/papas-freezeria/papas.jpg" },
+  { name: "Fireboy and Watergirl", url: "https://ubg44.github.io/fireboy-watergirl/", img: "https://ubg44.github.io/fireboy-watergirl/firewater.jpg" },
+  { name: "Stick Fight", url: "https://ubg44.github.io/stick-fight/", img: "https://ubg44.github.io/stick-fight/stick.jpg" },
+  { name: "Bonk.io", url: "https://ubg44.github.io/bonk-io/", img: "https://ubg44.github.io/bonk-io/bonk.jpg" },
+  { name: "Blob Wars", url: "https://ubg44.github.io/blob-wars/", img: "https://ubg44.github.io/blob-wars/blob.jpg" },
+  { name: "Learn to Fly", url: "https://ubg44.github.io/learn-to-fly/", img: "https://ubg44.github.io/learn-to-fly/fly.jpg" },
+  { name: "Run 2", url: "https://ubg44.github.io/run-2/", img: "https://ubg44.github.io/run-2/run2.jpg" },
+  { name: "Slope 2", url: "https://ubg44.github.io/slope-2/", img: "https://ubg44.github.io/slope-2/slope2.jpg" },
+  { name: "Soccer Stars", url: "https://ubg44.github.io/soccer-stars/", img: "https://ubg44.github.io/soccer-stars/soccer.jpg" },
+  { name: "Papa’s Burgeria", url: "https://ubg44.github.io/papas-burgeria/", img: "https://ubg44.github.io/papas-burgeria/burger.jpg" },
+  { name: "Ultimate Flash Sonic", url: "https://ubg44.github.io/flash-sonic/", img: "https://ubg44.github.io/flash-sonic/sonic.jpg" },
+  { name: "Super Smash Flash", url: "https://ubg44.github.io/super-smash-flash/", img: "https://ubg44.github.io/super-smash-flash/smash.jpg" },
+  { name: "Basketball Legends", url: "https://ubg44.github.io/basketball-legends/", img: "https://ubg44.github.io/basketball-legends/bball.jpg" },
+  { name: "Raft Wars", url: "https://ubg44.github.io/raft-wars/", img: "https://ubg44.github.io/raft-wars/raft.jpg" },
+  { name: "Strike Force Heroes", url: "https://ubg44.github.io/strike-force-heroes/", img: "https://ubg44.github.io/strike-force-heroes/strike.jpg" },
+  { name: "Alien Hominid", url: "https://ubg44.github.io/alien-hominid/", img: "https://ubg44.github.io/alien-hominid/alien.jpg" },
+  { name: "Raft Wars 2", url: "https://ubg44.github.io/raft-wars-2/", img: "https://ubg44.github.io/raft-wars-2/raft2.jpg" },
+  { name: "Hanger", url: "https://ubg44.github.io/hanger/", img: "https://ubg44.github.io/hanger/hanger.jpg" },
+  { name: "Hobo", url: "https://ubg44.github.io/hobo/", img: "https://ubg44.github.io/hobo/hobo.jpg" },
+  { name: "Papa’s Pizzeria", url: "https://ubg44.github.io/papas-pizzeria/", img: "https://ubg44.github.io/papas-pizzeria/pizza.jpg" },
+  { name: "Raze", url: "https://ubg44.github.io/raze/", img: "https://ubg44.github.io/raze/raze.jpg" },
+  { name: "Raze 2", url: "https://ubg44.github.io/raze-2/", img: "https://ubg44.github.io/raze-2/raze2.jpg" },
+  { name: "Madalin Stunt Cars 2", url: "https://ubg44.github.io/madalin-stunt-cars-2/", img: "https://ubg44.github.io/madalin-stunt-cars-2/car.jpg" },
+  { name: "Drift Hunters", url: "https://ubg44.github.io/drift-hunters/", img: "https://ubg44.github.io/drift-hunters/drift.jpg" },
+  { name: "Moto X3M Pool Party", url: "https://ubg44.github.io/moto-x3m-pool-party/", img: "https://ubg44.github.io/moto-x3m-pool-party/pool.jpg" },
+  { name: "Basket Random", url: "https://ubg44.github.io/basket-random/", img: "https://ubg44.github.io/basket-random/basket.jpg" },
+  { name: "1v1.LOL", url: "https://ubg44.github.io/1v1-lol/", img: "https://ubg44.github.io/1v1-lol/1v1.jpg" },
+  { name: "Soccer Random", url: "https://ubg44.github.io/soccer-random/", img: "https://ubg44.github.io/soccer-random/soccer.jpg" },
+  { name: "Mini Putt", url: "https://ubg44.github.io/mini-putt/", img: "https://ubg44.github.io/mini-putt/mini.jpg" },
+  { name: "Mini Golf King", url: "https://ubg44.github.io/mini-golf-king/", img: "https://ubg44.github.io/mini-golf-king/golf.jpg" },
+  { name: "Duck Life", url: "https://ubg44.github.io/duck-life/", img: "https://ubg44.github.io/duck-life/duck.jpg" },
+  { name: "Duck Life 2", url: "https://ubg44.github.io/duck-life-2/", img: "https://ubg44.github.io/duck-life-2/duck2.jpg" },
+  { name: "Duck Life 3", url: "https://ubg44.github.io/duck-life-3/", img: "https://ubg44.github.io/duck-life-3/duck3.jpg" },
+  { name: "Duck Life 4", url: "https://ubg44.github.io/duck-life-4/", img: "https://ubg44.github.io/duck-life-4/duck4.jpg" },
+  { name: "Boxing Random", url: "https://ubg44.github.io/boxing-random/", img: "https://ubg44.github.io/boxing-random/boxing.jpg" },
+  { name: "Basketball Random 2", url: "https://ubg44.github.io/basketball-random-2/", img: "https://ubg44.github.io/basketball-random-2/basket2.jpg" },
+  { name: "Soccer Stars 2", url: "https://ubg44.github.io/soccer-stars-2/", img: "https://ubg44.github.io/soccer-stars-2/soccer2.jpg" },
+  { name: "Madalin Cars Multiplayer", url: "https://ubg44.github.io/madalin-cars-multiplayer/", img: "https://ubg44.github.io/madalin-cars-multiplayer/car2.jpg" },
+  { name: "Stickman Hook", url: "https://ubg44.github.io/stickman-hook/", img: "https://ubg44.github.io/stickman-hook/hook.jpg" },
+  { name: "Slope 3D", url: "https://ubg44.github.io/slope-3d/", img: "https://ubg44.github.io/slope-3d/slope3d.jpg" },
+  { name: "Extreme Car Driving Simulator", url: "https://ubg44.github.io/extreme-car-driving-simulator/", img: "https://ubg44.github.io/extreme-car-driving-simulator/car3.jpg" },
+  { name: "Madalin Stunt Cars", url: "https://ubg44.github.io/madalin-stunt-cars/", img: "https://ubg44.github.io/madalin-stunt-cars/car4.jpg" },
+  { name: "Slope Winter", url: "https://ubg44.github.io/slope-winter/", img: "https://ubg44.github.io/slope-winter/winter.jpg" }
+];
+
+// Load games dynamically
+const gamesContainer = document.getElementById("gamesContainer");
+games.forEach(game => {
+  const div = document.createElement("div");
+  div.classList.add("game");
+  if(game.img) {
+    const img = document.createElement("img");
+    img.src = game.img;
+    img.alt = game.name;
+    div.appendChild(img);
+  }
+  const title = document.createElement("h3");
+  title.textContent = game.name;
+  div.appendChild(title);
+  div.onclick = () => document.getElementById("gameFrame").src = game.url;
+  gamesContainer.appendChild(div);
+});
+</script>
+
+</body>
+</html>
